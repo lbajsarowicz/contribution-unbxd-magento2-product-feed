@@ -168,6 +168,9 @@ class Product implements \Magento\Framework\Indexer\ActionInterface, \Magento\Fr
         } else {
             $unbxdIndexer = $this->indexerRegistry->get('unbxd_products');
             $unbxdIndexerView = $unbxdIndexer->getView();
+            if (!$unbxdIndexerView->isEnabled()) {
+                return;
+            }
             $state = $unbxdIndexerView->getState();
             $changelog = $unbxdIndexerView->getChangelog();
             /** The state version would be same as that of chanelog version as executed from suspend method */
